@@ -1,0 +1,115 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CN Arrival Card" />
+  <title>China Arrival Card & Port Assistant | 中国入境卡助手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & mobile touch optimizations */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      overscroll-behavior-y: contain;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Paper arrival card authentic styling */
+    .arrival-paper-card {
+      background-image: radial-gradient(#cbd5e1 0.65px, transparent 0.65px);
+      background-size: 14px 14px;
+    }
+    .dark .arrival-paper-card {
+      background-image: radial-gradient(#334155 0.65px, transparent 0.65px);
+      background-size: 14px 14px;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-card-area, #printable-card-area * {
+        visibility: visible;
+      }
+      #printable-card-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+    <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-sm font-semibold border border-slate-700 dark:border-slate-200">
+      <span id="toast-icon">✓</span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Top App Header -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-red-800 via-red-700 to-rose-800 text-white shadow-md">
+    <div class="max-w-2xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20 shrink-0">
+          <!-- Custom SVG Emblem -->
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l3-3 4 4 8-8 3 3M3 7h18M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold leading-tight tracking-tight flex items-center gap-1.5 truncate">
+            China Arrival Card
+            <span class="text-[10px] font-semibold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/30 px-1.5 py-0.5 rounded-md shrink-0">12367 Ready</span>
+          </h1>
+          <p class="text-[10px] text-red-100/90 font-medium truncate">中国入境卡助手 · Split-Screen Fast-Copy</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Quick Profile Switcher Pill -->
+        <select id="header-profile-select" aria-label="Active Traveler Profile" class="bg-white/15 text-white text-xs font-semibold rounded-lg px-2 py-1.5 border border-white/20 focus:outline-none max-w-[105px] truncate">
+        </select>
+        <!-- Split-Screen Compact Toggle -->
+        <button id="compact-mode-toggle" type="button" onclick="toggleCompactMode()" title="Toggle Compact Split-Screen Mode" class="px-2 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 text-[11px] font-bold active:scale-95 transition">
+          Split
+       

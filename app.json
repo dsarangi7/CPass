@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "BorderPass",
+    "slug": "borderpass",
+    "scheme": "borderpass",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "app.borderpass.mobile",
+      "config": {
+        "usesNonExemptEncryption": true
+      },
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Unlock your private travel vault."
+      }
+    },
+    "android": {
+      "package": "app.borderpass.mobile",
+      "allowBackup": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-local-authentication",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan the two machine-readable lines on your passport.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}
